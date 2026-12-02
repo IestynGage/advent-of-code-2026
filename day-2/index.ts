@@ -13,10 +13,14 @@ try {
 } finally {
   await file.close();
 }
+const letters = ['r','o','y','g','b','v'];
+const sortLet = ['r','v','b','g','y','o'];
+line = line.split('').sort((a,b) => sortLet.findIndex(i => i === a) - sortLet.findIndex(i => i === b)).join('');
 
+console.log(line)
 let lastLetter = 'r';
 let distance = 0;
-const letters = ['r','o','y','g','b','v'];
+
 for (const c of line) {
   distance += calDiff(lastLetter, c);
   lastLetter = c;
